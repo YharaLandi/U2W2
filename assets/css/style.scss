@@ -1,0 +1,108 @@
+// carichiamo le variabili dal file separato (extra 15)
+// il prefisso _ nel nome del file dice a SASS che non va compilato da solo
+@use 'variables' as v;
+
+// ── MIXIN TEMA ───────────────────────────────────────────────────────────────
+// un mixin è come una funzione: riceve i colori come parametri
+// e li applica agli elementi giusti — così lo usiamo sia per chiaro che per scuro
+@mixin tema($bg, $testo, $card-bg, $bordo, $muted) {
+  background-color: $bg;
+  color: $testo;
+
+  .card {
+    background-color: $card-bg;
+    border-color: $bordo;
+
+    .card-body {
+      color: $testo;
+    }
+
+    // il testo secondario si adatta al tema
+    .card-text {
+      color: $muted;
+    }
+
+    // il footer della card (dove c'è il bottone) segue il colore della card
+    .card-footer {
+      background-color: $card-bg;
+    }
+  }
+
+  // la sidebar categorie
+  aside .bg-light {
+    background-color: $card-bg !important; // !important serve perché Bootstrap usa la stessa classe
+    border-color: $bordo;
+    color: $testo;
+  }
+
+  // i modal seguono il tema
+  .modal-content {
+    background-color: $card-bg;
+    color: $testo;
+  }
+}
+
+// ── TEMA CHIARO (applicato di default al body) ───────────────────────────────
+// richiamiamo il mixin con i colori chiari
+// transition per animare il passaggio tra i due temi
+body {
+  @include tema(#fafafa, // sfondo pagina
+    #1a1a1a, // testo principale
+    #ffffff, // sfondo card
+    #e0e0e0, // bordi
+    #6c757d // testo muted
+  );
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+// ── TEMA SCURO (attivato quando body ha la classe "dark") ────────────────────
+// quando JS aggiunge la classe .dark al body, questi colori sovrascrivono quelli chiari
+body.dark {
+  @include tema(#1a1a2e, // sfondo pagina scuro
+    #e0e0e0, // testo chiaro
+    #16213e, // sfondo card scuro
+    #0f3460, // bordi scuri
+    #ffffff // testo muted su sfondo scuro
+  );
+
+  // navbar più scura nel tema dark (extra 14)
+  .navbar {
+    background-color: v.$brand-primary-dark !important;
+  }
+}
+
+// ── CARD con NESTING ─────────────────────────────────────────────────────────
+// il nesting di SASS ci permette di scrivere le regole figlio dentro il genitore
+// invece di ripetere ".card" ogni volta
+.card {
+  border-radius: v.$radius-base;
+  box-shadow: v.$shadow-card;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+
+  // al hover la card si solleva leggermente
+  &:hover {
+    box-shadow: v.$shadow-card-hover;
+    transform: translateY(-3px);
+  }
+
+  // il titolo della card è sempre bold
+  .card-title {
+    font-weight: bold;
+  }
+}
+
+// ── MIXIN RESPONSIVE solo-su ─────────────────────────────────────────────────
+// questo mixin genera una media query al volo (extra 16)
+// si usa così: @include solo-su(768px) { padding: 24px; }
+@mixin solo-su($bp) {
+  @media (min-width: $bp) {
+    @content; // qui va il CSS che passiamo quando usiamo il mixin
+  }
+}
+
+// le card hanno più padding su schermi grandi
+.card {
+  @include solo-su(768px) {
+    padding: 8px;
+  }
+}

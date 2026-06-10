@@ -1,0 +1,80 @@
+body {
+  background-color: #fafafa;
+  color: #1a1a1a;
+}
+body .card {
+  background-color: #ffffff;
+  border-color: #e0e0e0;
+}
+body .card .card-body {
+  color: #1a1a1a;
+}
+body .card .card-text {
+  color: #6c757d;
+}
+body .card .card-footer {
+  background-color: #ffffff;
+}
+body aside .bg-light {
+  background-color: #ffffff !important;
+  border-color: #e0e0e0;
+  color: #1a1a1a;
+}
+body .modal-content {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+body.dark {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+body.dark .card {
+  background-color: #16213e;
+  border-color: #0f3460;
+}
+body.dark .card .card-body {
+  color: #e0e0e0;
+}
+body.dark .card .card-text {
+  color: #ffffff;
+}
+body.dark .card .card-footer {
+  background-color: #16213e;
+}
+body.dark aside .bg-light {
+  background-color: #16213e !important;
+  border-color: #0f3460;
+  color: #e0e0e0;
+}
+body.dark .modal-content {
+  background-color: #16213e;
+  color: #e0e0e0;
+}
+body.dark .navbar {
+  background-color: rgb(1.5532786885, 76.887295082, 187.9467213115) !important;
+}
+
+.card {
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-3px);
+}
+.card .card-title {
+  font-weight: bold;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 8px;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
