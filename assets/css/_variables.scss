@@ -1,9 +1,14 @@
 // ── VARIABILI TEMA CHIARO ────────────────────────────────────────────────────
 // qui raccogliamo tutti i valori riutilizzabili del tema chiaro
 
-$brand-primary:      #0d6efd;       // il blu Bootstrap che usiamo ovunque
-$brand-primary-dark: darken($brand-primary, 15%); // versione più scura per il tema scuro (extra 14)
+$brand-primary:      hsl(150, 60%, 30%);              // verde brand (override Bootstrap)
+$brand-primary-dark: darken($brand-primary, 15%);     // versione più scura per il tema scuro
 
-$radius-base:        0.5rem;        // arrotondamento angoli delle card
-$shadow-card:        0 2px 8px rgba(0, 0, 0, 0.10);       // ombra leggera a riposo
-$shadow-card-hover:  0 6px 18px rgba(0, 0, 0, 0.18);      // ombra più marcata al hover
+$radius-base:        0.5rem;                           // arrotondamento angoli delle card
+$shadow-card:        0 2px 8px rgba(0, 0, 0, 0.10);   // ombra leggera a riposo
+$shadow-card-hover:  0 6px 18px rgba(0, 0, 0, 0.18);  // ombra più marcata al hover
+
+// ── ACCENT PER CATEGORIE ────────────────────────────────────────────────────
+$accent-scarpe:       hsl(220, 60%, 40%);   // blu
+$accent-abbigliamento: hsl(0, 70%, 50%);   // rosso
+$accent-accessori:    hsl(45, 90%, 50%);   // giallo

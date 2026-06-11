@@ -1,3 +1,58 @@
+.btn-primary,
+.bg-primary,
+.navbar.bg-primary {
+  background-color: hsl(150, 60%, 30%) !important;
+  border-color: hsl(150, 60%, 30%) !important;
+}
+
+.text-primary {
+  color: hsl(150, 60%, 30%) !important;
+}
+
+.btn-primary:hover {
+  background-color: hsl(150, 60%, 20%) !important;
+  border-color: hsl(150, 60%, 20%) !important;
+}
+
+.btn-outline-primary {
+  border-color: hsl(150, 60%, 30%) !important;
+  color: hsl(150, 60%, 30%) !important;
+}
+.btn-outline-primary:hover, .btn-outline-primary.active {
+  background-color: hsl(150, 60%, 30%) !important;
+  color: #ffffff !important;
+}
+
+.card.scarpe {
+  border-top: 4px solid hsl(220, 60%, 40%);
+}
+.card.scarpe .card-title {
+  color: hsl(220, 60%, 40%);
+}
+.card.scarpe:hover {
+  box-shadow: 0 6px 18px rgba(40.8, 81.6, 163.2, 0.3);
+}
+
+.card.abbigliamento {
+  border-top: 4px solid hsl(0, 70%, 50%);
+}
+.card.abbigliamento .card-title {
+  color: hsl(0, 70%, 50%);
+}
+.card.abbigliamento:hover {
+  box-shadow: 0 6px 18px rgba(216.75, 38.25, 38.25, 0.3);
+}
+
+.card.accessori {
+  border-top: 4px solid hsl(45, 90%, 50%);
+}
+.card.accessori .card-title {
+  color: hsl(45, 90%, 50%);
+}
+.card.accessori:hover {
+  box-shadow: 0 6px 18px rgba(242.25, 184.875, 12.75, 0.3);
+}
+
 body {
   background-color: #fafafa;
   color: #1a1a1a;
@@ -55,7 +110,7 @@ body.dark .modal-content {
   color: #e0e0e0;
 }
 body.dark .navbar {
-  background-color: rgb(1.5532786885, 76.887295082, 187.9467213115) !important;
+  background-color: hsl(150, 60%, 15%) !important;
 }
 
 .card {

@@ -12,7 +12,7 @@
   </head>
   <body class="d-flex flex-column min-vh-100">
 
-    <!-- NAVBAR COMPONENT (passi 1-3) -->
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-md bg-primary navbar-dark">
       <div class="container">
         <a class="navbar-brand fw-bold" href="#">EpiShop</a>
@@ -46,7 +46,7 @@
       </div>
     </nav>
 
-    <!-- CAROUSEL HERO (passi 4-6) -->
+    <!-- CAROUSEL HERO -->
     <div id="hero" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
       <div class="carousel-inner">
         <div class="carousel-item active">
@@ -84,7 +84,7 @@
 
     <main id="prodotti" class="container my-5 flex-grow-1">
 
-      <!-- ALERT DISMISSIBILE (extra 13) -->
+      <!-- ALERT DISMISSIBILE -->
       <div class="alert alert-info alert-dismissible mb-4" role="alert">
         <i class="bi bi-box-seam"></i> Spedizione gratis sopra i 50 €.
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -105,12 +105,25 @@
         <section class="col-12 col-lg-9">
           <h2 class="fs-3 fw-bold mb-4 text-center text-md-start">
             Prodotti in evidenza
-            <!-- BADGE SCONTO (extra 12) -->
             <span class="badge bg-danger fs-6">-30%</span>
           </h2>
 
-          <!-- CARD PRODOTTI generate via JS (extra 14) -->
-          <div class="row" id="cards-container"></div>
+          <!-- FILTRI (passo 12) -->
+          <div id="filtri" class="mb-4">
+            <button type="button" class="btn btn-outline-primary me-2 mb-2 active" data-categoria="tutti">Tutti</button>
+            <button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="scarpe">Scarpe</button>
+            <button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="abbigliamento">Abbigliamento</button>
+            <button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="accessori">Accessori</button>
+          </div>
+
+          <!-- CONTATORE (extra 16) -->
+          <p class="text-muted m-0 mb-3">Mostrati: <span id="contatore">0</span> su <span id="totale-prodotti">0</span></p>
+
+          <!-- CONTAINER PRODOTTI popolato da JS (passo 10) -->
+          <div id="contenitore-prodotti" class="row"></div>
+
+          <!-- TOTALE CATALOGO (extra 17) -->
+          <p class="fw-bold mt-4" id="totale-catalogo"></p>
         </section>
 
       </div>
@@ -118,7 +131,6 @@
 
     <!-- MODALI generate via JS -->
     <div id="modals-container"></div>
-
 
     <!-- MODAL CARRELLO -->
     <div class="modal fade" id="modal-carrello" tabindex="-1">
@@ -144,14 +156,14 @@
         </div>
       </div>
     </div>
+
     <footer class="bg-dark text-white py-4 mt-5">
       <div class="container text-center">
         <p class="m-0">&copy; 2026 EpiShop — tutti i diritti riservati</p>
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/script.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
   </body>
 </html>
